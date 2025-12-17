@@ -76,11 +76,11 @@
               <strong class=" description">Status:</strong>
             </div>
             <div class="leading-relaxed font-normal">
-              <% if @user.status == 'Inactive' %>
+              <% if @user.status == 'inactive' %>
                 <%= render partial: "shared/badge", locals: { status: Statuses::SECONDARY, label: @user.status } %>
-              <% elsif @user.status == 'Active' %>
+              <% elsif @user.status == 'active' %>
                 <%= render partial: "shared/badge", locals: { status: Statuses::SUCCESS, label: @user.status } %>
-              <% elsif @user.status == 'Suspended' %>
+              <% elsif @user.status == 'suspended' %>
                 <%= render partial: "shared/badge", locals: { status: Statuses::ERROR, label: @user.status } %>
               <% end %>
             </div>
@@ -160,11 +160,11 @@
                   <td><%= role.name %></td>
                   <td><%= role.description %></td>
                   <td>
-                    <% if role.status == 'Pending' %>
+                    <% if role.status == 'pending' %>
                       <%= render partial: "shared/badge", locals: { status: Statuses::PRIMARY, label: role.status } %>
-                    <% elsif role.status == 'Active' %>
+                    <% elsif role.status == 'active' %>
                       <%= render partial: "shared/badge", locals: { status: Statuses::SUCCESS, label: role.status } %>
-                    <% elsif role.status == 'Inactive' %>
+                    <% elsif role.status == 'inactive' %>
                       <%= render partial: "shared/badge", locals: { status: Statuses::ERROR, label: role.status } %>
                     <% end %>
                   </td>
@@ -198,11 +198,11 @@
                   <th><%= index + 1 %></th>
                   <td><%= branch.name %></td>
                   <td>
-                    <% if branch.status == 'Pending' %>
+                    <% if branch.status == 'pending' %>
                       <%= render partial: "shared/badge", locals: { status: Statuses::SECONDARY, label: branch.status } %>
-                    <% elsif branch.status == 'Active' %>
+                    <% elsif branch.status == 'active' %>
                       <%= render partial: "shared/badge", locals: { status: Statuses::SUCCESS, label: branch.status } %>
-                    <% elsif branch.status == 'Closed' %>
+                    <% elsif branch.status == 'closed' %>
                       <%= render partial: "shared/badge", locals: { status: Statuses::ERROR, label: branch.status } %>
                     <% end %>
                   </td>

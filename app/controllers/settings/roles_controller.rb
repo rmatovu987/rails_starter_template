@@ -22,7 +22,7 @@ class Settings::RolesController < ApplicationController
       { name: "Roles", url: settings_roles_path },
       { name: @settings_role.name, url: settings_role_path(@settings_role) }
     ]
-    @settings_system_permission_nodes = System::PermissionNode.roots
+    @system_permission_nodes = System::PermissionNode.roots
 
     @versions = dependent_versions(@settings_role, *@settings_role.role_permissions)
   end

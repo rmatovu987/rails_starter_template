@@ -1,5 +1,5 @@
 <%= form_with(model: user, class: "contents",
-              data: { controller: "form", action: "submit->form#submit", form_target: "form" }
+              data: { controller: "form", action: "submit->form#submit", form_target: "form", turbo_frame: "_top" }
     ) do |form| %>
   <% if user.errors.any? %>
     <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
@@ -43,7 +43,7 @@
                  selected_option: user.assigned_branch_id,
                  set_auto_focus: false,
                  icon: nil,
-                 options: Settings::Organization::Branch.order(name: :asc).map { |org| { id: org.id, name: org.name } }
+                 options: Settings::Branch.order(name: :asc).map { |org| { id: org.id, name: org.name } }
                } %>
   </div>
 

@@ -26,7 +26,7 @@
       </tr>
       </thead>
       <tbody>
-      <% @users.each do |user| %>
+      <% @users.includes(:sessions).each do |user| %>
         <tr>
           <td>
             <div class="avatar">

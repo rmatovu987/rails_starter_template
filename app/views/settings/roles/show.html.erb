@@ -52,11 +52,11 @@
       </div>
       <div class="white_card lg:me-5">
         <div class="card-title">Permissions</div>
-        <div id="settings_system_permission_nodes">
-          <% if @settings_system_permission_nodes.any? %>
+        <div id="system_permission_nodes">
+          <% if @system_permission_nodes.any? %>
             <table class="table" style="border-collapse: separate; border-spacing: 0.5rem;">
               <tbody>
-              <% @settings_system_permission_nodes.each do |root| %>
+              <% @system_permission_nodes.each do |root| %>
                 <%= render partial: 'settings/roles/role_permission',
                            locals: { permission_node: root,
                                      depth: 0.5,

@@ -3,13 +3,13 @@
 <%= render 'shared/breadcrumbs' %>
 <div class="flex justify-between items-center">
   <h1 class="font-bold text-4xl">Permissions</h1>
-  <%= link_to "New permission", new_settings_system_permission_path,
+  <%= link_to "New permission", new_system_permission_path,
               class: "btn btn-primary",
               data: { turbo_frame: "modal" } %>
 </div>
 
-<div id="settings_system_permissions" class="white_card">
-  <% if @settings_system_permissions.any? %>
+<div id="system_permissions" class="white_card">
+  <% if @system_permissions.any? %>
     <table data-controller="datatable">
       <thead>
       <tr>
@@ -20,13 +20,13 @@
       </tr>
       </thead>
       <tbody>
-      <% @settings_system_permissions.each do |settings_system_permission| %>
+      <% @system_permissions.each do |system_permission| %>
         <tr>
-          <td><%= settings_system_permission.unique_id %></td>
-          <td><%= settings_system_permission.name %></td>
-          <td><%= settings_system_permission.description %></td>
+          <td><%= system_permission.unique_id %></td>
+          <td><%= system_permission.name %></td>
+          <td><%= system_permission.description %></td>
           <td>
-            <%= link_to "View", settings_system_permission, class: "btn btn-primary" %>
+            <%= link_to "View", system_permission, class: "btn btn-primary" %>
           </td>
         </tr>
       <% end %>

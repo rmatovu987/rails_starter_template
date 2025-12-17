@@ -95,7 +95,7 @@ class UsersController < ApplicationController
 
   def assign_role
     authorize! NodeNames::USERS, PermissionNames::ASSIGN_ROLE
-    role = Role.find(params["user"]["role_id"])
+    role = Settings::Role.find(params["user"]["role_id"])
     if @user.roles.include?(role)
       respond_to do |format|
         format.html { redirect_to @user, alert: "User already has this role." }
@@ -117,7 +117,7 @@ class UsersController < ApplicationController
 
   def revoke_role
     authorize! NodeNames::USERS, PermissionNames::REVOKE_ROLE
-    role = Role.find(params[:role_id])
+    role = Settings::Role.find(params[:role_id])
     @user.roles.delete(role)
     respond_to do |format|
       if @user.save # Save is needed after deleting from association
@@ -136,7 +136,7 @@ class UsersController < ApplicationController
 
   def attach_branch
     authorize! NodeNames::USERS, PermissionNames::ATTACH_BRANCH_TO_USER
-    branch = Branch.find(params["user"]["branch_id"])
+    branch = Settings::Branch.find(params["user"]["branch_id"])
     if @user.branches.include?(branch)
       respond_to do |format|
         format.html { redirect_to @user, alert: "User already has this branch attached." }
@@ -158,7 +158,7 @@ class UsersController < ApplicationController
 
   def detach_branch
     authorize! NodeNames::USERS, PermissionNames::DETACH_BRANCH_FROM_USER
-    branch = Branch.find(params[:branch_id])
+    branch = Settings::Branch.find(params[:branch_id])
     @user.branches.delete(branch)
     respond_to do |format|
       if @user.save
@@ -241,7 +241,7 @@ class UsersController < ApplicationController
             created_at: Time.current
           )
 
-          format.html { redirect_back fallback_location: @user, notice: "Photo updated successfully." }
+          format.html { redirect_back fallback_location: @user, notice: "Photo updated successfully.", turbo_frame: "_top" }
           format.json { render :show, status: :ok }
         else
           format.html { render :edit_photo, status: :unprocessable_content }

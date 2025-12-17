@@ -1,1 +1,1 @@
-json.partial! "settings/system/permission_nodes/settings_system_permission_node", settings_system_permission_node: @settings_system_permission_node
+json.partial! "settings/system/permission_nodes/system_permission_node", system_permission_node: @system_permission_node

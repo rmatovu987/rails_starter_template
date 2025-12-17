@@ -34,7 +34,7 @@
         <table class="table-auto w-full m-0 p-0" id="sub_accounts_table">
           <tbody>
           <% permission_node.children.each do |child| %>
-            <%= render partial: 'settings/system/permission_nodes/permission_node', locals: { permission_node: child,
+            <%= render partial: 'system/permission_nodes/permission_node', locals: { permission_node: child,
                                                                                               depth: depth + 1.2 } %>
           <% end %>
           </tbody>
